@@ -63,57 +63,6 @@
   </header>
 
   <main id="main">
-    <section class="section section-narrow" id="highlights">
-      <div class="section-heading">
-        <span class="section-kicker">Why it matters</span>
-        <h2>Beyond coding benchmarks: executable system-level repair</h2>
-        <p>Build-bench shifts evaluation from isolated code generation to architecture-sensitive package repair, where the final answer must survive a real build in the target ISA environment.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="card feature-card">
-          <span class="card-index">01</span>
-          <h3>Architecture-aware system repair</h3>
-          <p>Tasks involve package-level failures caused by heterogeneous ISAs, toolchains, dependencies, build scripts, packaging rules, and long build logs.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="card-index">02</span>
-          <h3>Executable verification</h3>
-          <p>A task succeeds only when the modified package is rebuilt successfully on the target architecture through Open Build Service.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="card-index">03</span>
-          <h3>Agentic tool orchestration</h3>
-          <p>Agents use a standardized tool suite for structure extraction, file reading, archive handling, content modification, package upload, and build-result checking.</p>
-        </article>
-        <article class="card feature-card">
-          <span class="card-index">04</span>
-          <h3>Iterative feedback</h3>
-          <p>When a rebuild fails, updated logs and previous repair content are fed back to support revised diagnoses across up to three repair iterations.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="contributions">
-      <div class="section-heading">
-        <span class="section-kicker">Contributions</span>
-        <h2>What Build-bench contributes</h2>
-      </div>
-      <div class="three-grid">
-        <article class="card contribution-card">
-          <h3>New cross-ISA corpus</h3>
-          <p>268 reproducible real-world migration failures spanning x86_64 → aarch64 and aarch64 → x86_64.</p>
-        </article>
-        <article class="card contribution-card">
-          <h3>End-to-end evaluation framework</h3>
-          <p>Repair attempts are validated by executable rebuilds, not by textual similarity or static prediction.</p>
-        </article>
-        <article class="card contribution-card">
-          <h3>Empirical baselines and insights</h3>
-          <p>Results expose model gaps in log comprehension, procedural tool use, cross-file reasoning, and architecture-specific adaptation.</p>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="leaderboard">
       <div class="section-heading">
         <span class="section-kicker">Main results</span>
@@ -278,34 +227,64 @@
       </figure>
     </section>
 
-    <section class="section" id="scope">
-      <div class="section-heading">
-        <span class="section-kicker">Reproducibility</span>
-        <h2>Scope and notes</h2>
-      </div>
-      <div class="four-grid">
-        <article class="card"><h3>What Build-bench measures</h3><p>Whether an agent can use tools, logs, and executable feedback to make a real package build on a different target ISA.</p></article>
-        <article class="card"><h3>What success means</h3><p>Success is not textual similarity or test prediction. It requires a successful rebuild in the target architecture environment.</p></article>
-        <article class="card"><h3>Controlled comparison</h3><p>Models use the same corpus, prompt templates, tool interfaces, iteration limits, and build-verification environment.</p></article>
-        <article class="card"><h3>Remaining headroom</h3><p>Persistent failures expose weaknesses in log comprehension, multi-file reasoning, procedural tool use, and architecture-specific adaptation.</p></article>
-      </div>
-    </section>
-
     <section class="section" id="tables">
       <div class="section-heading">
         <span class="section-kicker">Appendix material</span>
         <h2>Full experimental tables</h2>
       </div>
-      <div class="tables-grid">
-        <figure class="embedded-table">
+      <div class="tables-stack">
+        <figure class="embedded-table experimental-table">
           <figcaption><strong>Paper Table 2.</strong> Performance of LLMs on cross-ISA build failures in both migration directions.</figcaption>
-          <img src="assets/table2.png" alt="Performance table for LLMs on Build-bench">
+          <div class="table-image-scroll">
+            <img src="assets/table2.png" alt="Performance table for LLMs on Build-bench">
+          </div>
         </figure>
-        <figure class="embedded-table">
+        <figure class="embedded-table experimental-table">
           <figcaption><strong>Paper Table 4.</strong> Iteration-wise improvement in build success rate across three repair iterations.</figcaption>
-          <img src="assets/table3.png" alt="Iteration-wise improvement table for Build-bench">
+          <div class="table-image-scroll">
+            <img src="assets/table3.png" alt="Iteration-wise improvement table for Build-bench">
+          </div>
+        </figure>
+        <figure class="embedded-table experimental-table">
+          <figcaption><strong>Paper Table 5.</strong> GPT-5 repair success rates by failure category under the two repair strategies.</figcaption>
+          <div class="table-image-scroll">
+            <img class="table5-image" src="assets/table5.png" alt="Category results table for Build-bench">
+          </div>
+          <p class="note">This breakdown shows that the corpus taxonomy is not only descriptive: repair performance varies by failure cause and by editing granularity. Patch Generation is often stronger for localized preparation or packaging fixes, while Full File Generation is more reliable for broader contextual regeneration in several forward-migration categories.</p>
         </figure>
       </div>
+    </section>
+
+    <section class="section" id="background">
+      <div class="section-heading">
+        <span class="section-kicker">Background</span>
+        <h2>Why it matters and what we contribute</h2>
+      </div>
+      <details class="details-card">
+        <summary>Expand background and contributions</summary>
+        <div class="feature-grid details-grid">
+          <article class="card feature-card">
+            <span class="card-index">01</span>
+            <h3>Architecture-aware system repair</h3>
+            <p>Tasks involve package-level failures caused by heterogeneous ISAs, toolchains, dependencies, build scripts, packaging rules, and long build logs.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="card-index">02</span>
+            <h3>Executable verification</h3>
+            <p>A task succeeds only when the modified package is rebuilt successfully on the target architecture through Open Build Service.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="card-index">03</span>
+            <h3>End-to-end evaluation framework</h3>
+            <p>Repair attempts are validated by executable rebuilds, not by textual similarity, static prediction, or single-file tests.</p>
+          </article>
+          <article class="card feature-card">
+            <span class="card-index">04</span>
+            <h3>Empirical baselines and insights</h3>
+            <p>Results expose model gaps in log comprehension, procedural tool use, cross-file reasoning, and architecture-specific adaptation.</p>
+          </article>
+        </div>
+      </details>
     </section>
 
     <section class="section" id="citation">
