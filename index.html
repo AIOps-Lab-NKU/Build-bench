@@ -1,192 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Build-bench</title>
-    <link rel="stylesheet" href="assets/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build-bench is an executable, architecture-aware benchmark for evaluating language-model agents on real-world cross-ISA software package build repair.">
+  <meta name="keywords" content="Build-bench, LLM benchmark, software engineering, cross-ISA migration, automated build repair, Open Build Service, Model Context Protocol, MCP">
+  <meta property="og:title" content="Build-bench: Can Language Models Go Beyond Coding?">
+  <meta property="og:description" content="An end-to-end benchmark for evaluating LLM agents on cross-ISA software package build repair with executable verification.">
+  <meta property="og:type" content="website">
+  <title>Build-bench | Architecture-Aware Benchmark for LLM Build Repair</title>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<section class="hero">
-  <div class="hero-header">
-    <img src="assets/logo.png" alt="Logo" class="logo" />
-      <h1 class="title">Build-bench</h1>
-  </div>
-  <h2 class="subtitle">Can Language Models Go Beyond Coding? Assessing the Capability of Language Models to Build Real-World Systems</h2>
-    <div class="authors">
-        <p>
-            <span class="author-name">Chenyu Zhao, Shenglin Zhang, Zeshun Huang, Weilin Jin, Yongqian Sun, Dan Pei, <br/> Chaoyun Zhang, Qingwei Lin, Chetan Bansal, Saravan Rajmohan, Minghua Ma</span><br/><br/>
-            <span class="author-aff">Nankai University, Microsoft </span>
-        </p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Build-bench home">
+        <img src="assets/logo.png" alt="Build-bench logo" class="brand-logo">
+        <span>Build-bench</span>
+      </a>
+      <div class="nav-links">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+
+    <div class="hero-panel">
+      <div class="eyebrow">Executable · Architecture-aware · Tool-augmented</div>
+      <div class="hero-title">
+        <img src="assets/logo.png" alt="Build-bench logo" class="logo">
+        <h1>Build-bench</h1>
+      </div>
+      <p class="subtitle">Can Language Models Go Beyond Coding? Assessing the Capability of Language Models to Build Real-World Systems</p>
+      <p class="authors">
+        Chenyu Zhao<sup>1</sup>, Shenglin Zhang<sup>1,*</sup>, Zeshun Huang<sup>1</sup>, Weilin Jin<sup>2</sup>,
+        Yongqian Sun<sup>1</sup>, Dan Pei<sup>3</sup>, Chaoyun Zhang<sup>4</sup>, Qingwei Lin<sup>4</sup>,
+        Chetan Bansal<sup>4</sup>, Saravan Rajmohan<sup>4</sup>, Minghua Ma<sup>4</sup>
+      </p>
+      <p class="affiliations">
+        <sup>1</sup>Nankai University · <sup>2</sup>Peking University · <sup>3</sup>Tsinghua University · <sup>4</sup>Microsoft
+      </p>
+      <p class="contribution-note"><sup>*</sup>Corresponding author</p>
+      <p class="hero-summary">
+        <strong>Build-bench</strong> evaluates whether language-model agents can diagnose, repair, and verify real-world software packages that fail during migration between <span class="mark mark-blue">x86_64</span> and <span class="mark mark-green">aarch64</span>. It combines reproducible cross-ISA failures, standardized MCP-style tool orchestration, iterative build feedback, and executable verification on Open Build Service.
+      </p>
+      <div class="hero-metrics" aria-label="Core benchmark statistics">
+        <div><strong>268</strong><span>failed packages</span></div>
+        <div><strong>2</strong><span>migration directions</span></div>
+        <div><strong>5</strong><span>failure classes</span></div>
+        <div><strong>3</strong><span>repair iterations</span></div>
+      </div>
+      <div class="buttons" aria-label="Project links">
+        <a href="https://arxiv.org/abs/2511.00780" class="btn btn-primary">Read Paper</a>
+        <a href="https://github.com/zcyyc/Build-bench" class="btn btn-secondary">View Code</a>
+        <a href="#leaderboard" class="btn btn-ghost">Leaderboard</a>
+      </div>
     </div>
+  </header>
 
-    <div class="buttons">
-        <a href="https://arxiv.org/abs/2511.00780v1" class="btn">📄 Paper</a>
-        <a href="https://github.com/zcyyc/Build-bench" class="btn">📦 Code</a>
-    </div>
-</section>
+  <main id="main">
+    <section class="section section-narrow" id="highlights">
+      <div class="section-heading">
+        <span class="section-kicker">Why it matters</span>
+        <h2>Beyond coding benchmarks: executable system-level repair</h2>
+        <p>Build-bench shifts evaluation from isolated code generation to architecture-sensitive package repair, where the final answer must survive a real build in the target ISA environment.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card feature-card">
+          <span class="card-index">01</span>
+          <h3>Architecture-aware system repair</h3>
+          <p>Tasks involve package-level failures caused by heterogeneous ISAs, toolchains, dependencies, build scripts, packaging rules, and long build logs.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="card-index">02</span>
+          <h3>Executable verification</h3>
+          <p>A task succeeds only when the modified package is rebuilt successfully on the target architecture through Open Build Service.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="card-index">03</span>
+          <h3>Agentic tool orchestration</h3>
+          <p>Agents use a standardized tool suite for structure extraction, file reading, archive handling, content modification, package upload, and build-result checking.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="card-index">04</span>
+          <h3>Iterative feedback</h3>
+          <p>When a rebuild fails, updated logs and previous repair content are fed back to support revised diagnoses across up to three repair iterations.</p>
+        </article>
+      </div>
+    </section>
 
-<section class="content_a" id="results">
-  <p class="abstract">
-    We present Build-bench, an end-to-end benchmark that systematically evaluates the capability of LLMs to repair build failures in cross-ISA settings.
-  </p>
-  <!-- <h2>Experimental Results</h2> -->
-   <div class="figure">
-    <img src="assets/fig1.png" class="figure-img" />
-    <p class="caption"><strong>Fig. 1.</strong> Comparison of different large language models (LLMs) in cross-ISA build repair tasks. (a) shows the success rates (%) achieved on four migration scenarios (x86_64→aarch64 (F), x86_64→aarch64 (P), aarch64→x86_64 (F), and aarch64→x86_64 (P)),
-where F denotes Full File Generation and P denotes Patch Generation. (b) summarizes the overall success rates across all tasks for each model.
-</p>
-  </div>
-</section>
+    <section class="section" id="contributions">
+      <div class="section-heading">
+        <span class="section-kicker">Contributions</span>
+        <h2>What Build-bench contributes</h2>
+      </div>
+      <div class="three-grid">
+        <article class="card contribution-card">
+          <h3>New cross-ISA corpus</h3>
+          <p>268 reproducible real-world migration failures spanning x86_64 → aarch64 and aarch64 → x86_64.</p>
+        </article>
+        <article class="card contribution-card">
+          <h3>End-to-end evaluation framework</h3>
+          <p>Repair attempts are validated by executable rebuilds, not by textual similarity or static prediction.</p>
+        </article>
+        <article class="card contribution-card">
+          <h3>Empirical baselines and insights</h3>
+          <p>Results expose model gaps in log comprehension, procedural tool use, cross-file reasoning, and architecture-specific adaptation.</p>
+        </article>
+      </div>
+    </section>
 
-<section class="content">
-  <p>
-    Large language models (LLMs) have shown growing potential in software engineering, yet few benchmarks evaluate their ability to repair software during migration across instruction set architectures (ISAs). 
-    Cross-ISA migration, such as between <span class="highlight_b">x86_64 and aarch64</span>, requires handling complex dependencies, heterogeneous toolchains, and long build logs while ensuring executable verification. 
-  </p>
-  <p>
-    To address this challenge, we present <span class="highlight">Build-bench</span>, an end-to-end benchmark that systematically evaluates the capability of LLMs to repair build failures in cross-ISA settings. 
-    Build-bench collects <span class="highlight_b">268</span> real-world failed packages and integrates auxiliary tools including Structure Extraction, File Content Extraction, Content Modification, and Build Verification to support autonomous, tool-augmented reasoning. 
-    The repair process operates in an iterative loop where, upon failure, the model receives updated build logs and previous repair outcomes to refine subsequent attempts. 
-  </p>
-  <p>
-    Through a comparative evaluation of <span class="highlight_b">six representative LLMs</span>, Build-bench reveals that current models achieve a maximum build success rate of <span class="highlight_b">63%</span> and tool usage patterns differ significantly across models. 
-    By coupling real build environments with verifiable outcomes, Build-bench establishes the first architecture-aware benchmark for studying LLM-based software build and repair.
-  </p>
-</section>
+    <section class="section" id="leaderboard">
+      <div class="section-heading">
+        <span class="section-kicker">Main results</span>
+        <h2>Leaderboard</h2>
+        <p>Build success rates and efficiency under the Build-bench protocol. The table reports the main full-file repair setting and includes Qwen2.5-3B-Instruct as a lightweight reproducible SLM baseline.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Build success rates and efficiency across two migration directions.</caption>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Model / Agent</th>
+              <th>x86_64 → aarch64 (%)</th>
+              <th>aarch64 → x86_64 (%)</th>
+              <th>Avg. Success (%)</th>
+              <th>Avg. Time (min)</th>
+              <th>Avg. Tokens (K)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="leader"><td>1</td><td>GPT-5</td><td><strong>63.19</strong></td><td><strong>29.52</strong></td><td><strong>46.36</strong></td><td>24.87</td><td>1674.79</td></tr>
+            <tr><td>2</td><td>GPT-5-mini</td><td>28.83</td><td>26.67</td><td>27.75</td><td>14.09</td><td>1789.28</td></tr>
+            <tr><td>3</td><td>GPT-4o</td><td>13.50</td><td>12.38</td><td>12.94</td><td>5.88</td><td>577.89</td></tr>
+            <tr><td>4</td><td>Qwen3-max</td><td>17.18</td><td>5.71</td><td>11.45</td><td>31.58</td><td>432.28</td></tr>
+            <tr><td>5</td><td>Claude Sonnet 4.5</td><td>9.82</td><td>5.71</td><td>7.77</td><td>5.40</td><td>330.88</td></tr>
+            <tr><td>6</td><td>DeepSeek V3</td><td>7.98</td><td>3.81</td><td>5.90</td><td>15.32</td><td>340.28</td></tr>
+            <tr><td>7</td><td>Qwen2.5-3B-Instruct</td><td>4.91</td><td>1.90</td><td>3.41</td><td>25.99</td><td>482.86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Avg. Success is the unweighted mean of the two directional success rates. The main protocol uses <strong>N<sub>max</sub> = 3</strong> repair iterations and <strong>T<sub>max</sub> = 20</strong> tool calls per iteration.</p>
+    </section>
 
-<section class="content" id="workflow">
-  <h2>System Workflow</h2>
-  <p>
-    The overall workflow of Build-bench, illustrated in Fig. 2, consists of three major stages: (1) Input & Diagnosis Context, (2) LLM-driven Repair Process, and (3) Verification & Evaluation.  </p>
-</section>
+    <section class="section" id="benchmark">
+      <div class="section-heading">
+        <span class="section-kicker">Benchmark</span>
+        <h2>Overview of Build-bench</h2>
+      </div>
+      <div class="content-grid">
+        <div class="prose">
+          <p>Most software-engineering benchmarks evaluate source-level coding, issue resolution, or test-passing behavior in homogeneous environments. <strong>Build-bench targets a different capability</strong>: repairing software packages whose build breaks when migrating across instruction set architectures.</p>
+          <p>Each task starts from a package that builds successfully on a source architecture but fails on the target architecture. The agent must inspect the package, localize the build failure, modify code or configuration files, upload the repaired package to Open Build Service, and use the executable build result as feedback.</p>
+          <p><strong>A repair is counted as successful only when the package rebuilds successfully on the target architecture.</strong></p>
+        </div>
+        <div class="stats-grid" aria-label="Benchmark statistics">
+          <div class="stat"><strong>268</strong><span>reproducible failed packages</span></div>
+          <div class="stat"><strong>163</strong><span>x86_64 → aarch64 failures</span></div>
+          <div class="stat"><strong>105</strong><span>aarch64 → x86_64 failures</span></div>
+          <div class="stat"><strong>95.90%</strong><span>LLM-assisted labels matching human consensus</span></div>
+        </div>
+      </div>
+    </section>
 
-<section class="content_a">
-  <div class="figure">
-    <img src="assets/framework.png" class="figure-framework" />
-    <p class="caption"><strong>Fig. 2.</strong> The automatic cross-ISA repair and build pipeline of Build-bench. 
-      If the build fails and the maximum iteration 𝑁_max = 3 is not reached, the process repeats with the updated build log as well as the previous repair content.
-    </p>
-    
-  </div>
-</section>
+    <section class="figure-section">
+      <figure>
+        <img src="assets/framework.png" alt="Build-bench repair and verification workflow">
+        <figcaption><strong>Workflow.</strong> Failed packages are analyzed by an LLM-driven repair module, modified through external tools, rebuilt on Open Build Service, and iteratively refined using updated logs and previous repair content.</figcaption>
+      </figure>
+    </section>
 
+    <section class="section" id="tasks">
+      <div class="section-heading">
+        <span class="section-kicker">Corpus composition</span>
+        <h2>Task categories</h2>
+        <p>The 268 failures are grouped into five expert-validated classes that cover the build process from environment setup to runtime validation.</p>
+      </div>
+      <div class="category-grid">
+        <article class="card category"><span class="pill">78 packages</span><h3>Build Preparation Error</h3><p>Missing macros, incompatible toolchains, unresolved dependencies, invalid compiler flags, or duplicate arguments that prevent configuration.</p><p><strong>Repair signal:</strong> dependency declarations, architecture conditions, package metadata, and compiler setup.</p></article>
+        <article class="card category"><span class="pill">116 packages</span><h3>Compilation Error</h3><p>Build-system incompatibilities, linker-level failures, type mismatches, missing headers, language-standard conflicts, or warnings promoted to errors.</p><p><strong>Repair signal:</strong> source files, build scripts, toolchain behavior, and compiler diagnostics.</p></article>
+        <article class="card category"><span class="pill">24 packages</span><h3>Packaging Error</h3><p>Missing binaries, unreferenced documentation, failing RPM scripts, failed install targets, duplicate installs, or policy violations.</p><p><strong>Repair signal:</strong> install paths, spec sections, generated artifacts, and packaging rules.</p></article>
+        <article class="card category"><span class="pill">42 packages</span><h3>Test Failure</h3><p>Functional assertion mismatches, restricted runtime environments, missing test dependencies, crashes, timeouts, or resource-related failures.</p><p><strong>Repair signal:</strong> test logs, runtime behavior, dependency setup, and architecture-specific assumptions.</p></article>
+        <article class="card category category-wide"><span class="pill">8 packages</span><h3>Environment / Infrastructure Error</h3><p>Host, VM, or virtualization interruptions that terminate the build outside ordinary source-level repair.</p><p><strong>Repair signal:</strong> external build-service state and reproducibility checks.</p></article>
+      </div>
+    </section>
 
-<section class="content" id="workflow">
-<ul class="workflow-list">
-  <li>
-    <strong>Stage 1:</strong>  
-    Build-bench collects essential contextual artifacts from each failed package directory to support diagnosis and repair.
-  </li>
+    <section class="section" id="protocol">
+      <div class="section-heading">
+        <span class="section-kicker">Evaluation design</span>
+        <h2>Inputs, tools, and verification loop</h2>
+      </div>
+      <div class="timeline" aria-label="Evaluation protocol stages">
+        <article class="card timeline-card"><span>Step 1</span><h3>Input & diagnosis context</h3><p>Complete source package, source archive, specification and metadata files, build scripts, and architecture-specific failed build logs.</p></article>
+        <article class="card timeline-card"><span>Step 2</span><h3>Tool-augmented repair</h3><p>Structure extraction, file-content extraction, decompression, compression, content modification, OBS upload, and build-result checking through a unified MCP-style interface.</p></article>
+        <article class="card timeline-card"><span>Step 3</span><h3>Executable validation</h3><p>Rebuild the updated package on OBS and return the latest build result, build log, and previous repair content for the next iteration when needed.</p></article>
+        <article class="card timeline-card"><span>Step 4</span><h3>Metrics</h3><p>Build success rate, average repair time, average token consumption, and tool invocation behavior under a fixed iteration and tool-call budget.</p></article>
+      </div>
+    </section>
 
-  <li>
-    <strong>Stage 2:</strong>  
-    The second stage leverages an LLM-driven repair module based on the <span class="highlight">Model Context Protocol (MCP)</span>, which allows dynamic interaction between the model and a suite of external tools for information extraction and content modification.
-To assess how different editing granularities affect model performance, the repair process produces two experimental variants: 
-  </br> (1) <span class="highlight_b">Full File Generation</span>, where the model regenerates the entire faulty file while preserving its structure and minimal edits, and 
-</br>(2) <span class="highlight_b">Patch Generation</span>, where explicit line-level modifications are output in a diff-like format automatically applied on the relevant file by Build-bench.
-  </li>
+    <section class="section" id="strategies">
+      <div class="section-heading">
+        <span class="section-kicker">Repair modes</span>
+        <h2>Repair strategies</h2>
+      </div>
+      <div class="strategy-grid">
+        <article class="card strategy-card">
+          <h3>Full File Generation</h3>
+          <p>The model regenerates the complete faulty file while preserving structure, style, and necessary context.</p>
+          <ul>
+            <li>Better for broad contextual changes.</li>
+            <li>More robust when cross-file consistency matters.</li>
+            <li>Higher latency and token cost.</li>
+          </ul>
+        </article>
+        <article class="card strategy-card accent">
+          <h3>Patch Generation</h3>
+          <p>The model emits line-level unified diffs that are automatically applied to the source tree.</p>
+          <ul>
+            <li>Faster and cheaper across most models.</li>
+            <li>Useful for localized edits.</li>
+            <li>Can fail when patch formatting or context is incomplete.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-  <li>
-    <strong>Stage 3:</strong>  
-    The updated package is rebuilt on the Open Build Service (OBS) to verify whether the repair succeeds. If the rebuild fails and the maximum iteration threshold is not reached, the process repeats with the updated inputs. 
-    This iterative workflow enables reproducible, end-to-end evaluation of LLM-based repair performance across heterogeneous ISAs.
-  </li>
-</ul>
+    <section class="figure-section">
+      <figure>
+        <img src="assets/repair_strategies.png" alt="Comparison of full file generation and patch generation">
+        <figcaption><strong>Strategy comparison.</strong> Patch Generation substantially lowers latency and token cost, while Full File Generation often provides stronger robustness for complex structural changes.</figcaption>
+      </figure>
+    </section>
 
-</section>
+    <section class="section" id="results">
+      <div class="section-heading">
+        <span class="section-kicker">Findings</span>
+        <h2>Key results</h2>
+      </div>
+      <div class="result-grid">
+        <article class="card finding"><h3>Current LLMs can repair real cross-ISA failures, but the task remains difficult.</h3><p>GPT-5 reaches the best full-file success rate, repairing <strong>63.19%</strong> of x86_64 → aarch64 failures and <strong>29.52%</strong> of aarch64 → x86_64 failures. All models still leave substantial headroom.</p></article>
+        <article class="card finding"><h3>Agentic orchestration is essential.</h3><p>Bare single-shot repair performs poorly: GPT-5 reaches only <strong>6.13%</strong> in the forward direction without tool use and iterative feedback, compared with <strong>63.19%</strong> in Build-bench.</p></article>
+        <article class="card finding"><h3>Iterative feedback produces cumulative gains.</h3><p>GPT-5 improves from <strong>36.81%</strong> after the first iteration to <strong>63.19%</strong> after the third in x86_64 → aarch64 migration.</p></article>
+        <article class="card finding"><h3>Repair granularity changes the cost-completeness balance.</h3><p>Patch Generation reduces GPT-5 forward repair time from <strong>31.18</strong> to <strong>8.93 minutes</strong> and token usage from <strong>1830.91K</strong> to <strong>761.88K</strong>, while Full File Generation remains more robust for broader consistency.</p></article>
+      </div>
+    </section>
 
+    <section class="figure-section">
+      <figure>
+        <img src="assets/fig1.png" alt="Build success rates of evaluated LLMs">
+        <figcaption><strong>Model comparison.</strong> Build success rates across two migration directions and two repair modes. GPT-5 is strongest overall, but current models still struggle with large-scale heterogeneous repair.</figcaption>
+      </figure>
+    </section>
 
-<section class="content" id="workflow">
-  <h2>Cross-ISA Build Tasks</h2>
-  <p>
-    As shown in Table 1, we evaluate both the effectiveness and efficiency of model-driven repair. The following metrics are adopted in Build-bench:
-  </p>
-  <ul class="workflow-list">
-      <li>
-        <span class="highlight_b">Build Success Rate</span>: the percentage of packages that are successfully built on the target architecture within N_max iterations.
-      </li>
-      <li>
-        <span class="highlight_b">Average Repair Time (min)</span>: the average time a package takes until successful build or termination.
-      </li>
-      <li>
-        <span class="highlight_b">Average Token Consumption (K)</span>: the average number of input and output tokens the model consumes for each package during the entire repair process.
-      </li>
-    </ul>
-  <p>
-  This formulation provides a clear and measurable framework for assessing whether LLMs can understand, adapt, and repair software packages in cross-ISA migration scenarios, emphasizing their reasoning depth, contextual utilization, and cost-effectiveness.
-  </p>
-    
-</section>
+    <section class="section" id="analysis">
+      <div class="section-heading">
+        <span class="section-kicker">Failure analysis</span>
+        <h2>Where models still fail</h2>
+      </div>
+      <div class="analysis-list">
+        <article class="card"><h3>Long and interleaved build logs</h3><p>Models can miss the causal error among noisy compiler output, repeated dependency traces, and downstream packaging messages.</p></article>
+        <article class="card"><h3>Incomplete or premature output</h3><p>Some repairs are syntactically plausible but incomplete, especially when coordinating several files or regenerating long configuration content.</p></article>
+        <article class="card"><h3>Incorrect tool sequences</h3><p>Agents sometimes modify decompressed files but upload stale or unrecompressed packages, leading to invalid OBS submissions.</p></article>
+        <article class="card"><h3>Redundant verification loops</h3><p>Some models repeatedly check build results without substantive changes, increasing runtime without improving success.</p></article>
+        <article class="card"><h3>Cross-file consistency failures</h3><p>Architecture migration often requires synchronized changes across spec files, source code, compiler flags, and generated artifacts.</p></article>
+      </div>
+    </section>
 
-<section class="content_a">
-  
-  <div class="figure">
-    <p class="caption"><strong>Table. 1.</strong> Performance of LLMs on cross-ISA build failures in both migration directions. 
-      For each model, Success indicates the number of packages that are successfully built; Success Rate corresponds to Build Success Rate; Avg Time (min) corresponds to Average Repair Time; Avg Tokens (K) corresponds to Average Token Consumption.
-    </p>
-    <img src="assets/table2.png" class="figure-framework" />
-    
-  </div>
-</section>
+    <section class="figure-section">
+      <figure>
+        <img src="assets/tool_usage.png" alt="Tool invocation behavior across LLMs">
+        <figcaption><strong>Tool usage.</strong> Stronger agents inspect, edit, upload, and verify more effectively, while redundant checks can lead to costly non-convergent loops.</figcaption>
+      </figure>
+    </section>
 
-<section class="content">
-  <p>
-    Overall, the results reveal a trade-off between reasoning depth and efficiency. Models that maintain longer reasoning chains and richer tool interactions tend to achieve higher success rates but consume more time and tokens.
-    Conversely, faster models often exhibit insufficient context retention or under-exploration of repair strategies.
-  <p>
-    Table.2 summarizes the effect of iterative feedback on cumulative repair success across three iterations in Build-bench. 
-    Each iteration reuses the latest build log and prior repair output as contextual feedback, allowing the model to refine its reasoning and avoid repeating ineffective edits. 
-    Across both migration directions, iterative feedback consistently improves repair outcomes, confirming that LLMs benefit from exposure to updated diagnostic information.
-  </p>
-</section>
+    <section class="section" id="scope">
+      <div class="section-heading">
+        <span class="section-kicker">Reproducibility</span>
+        <h2>Scope and notes</h2>
+      </div>
+      <div class="four-grid">
+        <article class="card"><h3>What Build-bench measures</h3><p>Whether an agent can use tools, logs, and executable feedback to make a real package build on a different target ISA.</p></article>
+        <article class="card"><h3>What success means</h3><p>Success is not textual similarity or test prediction. It requires a successful rebuild in the target architecture environment.</p></article>
+        <article class="card"><h3>Controlled comparison</h3><p>Models use the same corpus, prompt templates, tool interfaces, iteration limits, and build-verification environment.</p></article>
+        <article class="card"><h3>Remaining headroom</h3><p>Persistent failures expose weaknesses in log comprehension, multi-file reasoning, procedural tool use, and architecture-specific adaptation.</p></article>
+      </div>
+    </section>
 
-<section class="content_a">
-  <div class="figure">
-    <p class="caption"><strong>Table.2 </strong> Iteration-wise improvement in build success rate on Build-bench. Iter-1, Iter-2, and Iter-3 denote the cumulative build success rates after the first, second, and third iterations, respectively. Δ(3–1) represents the improvement between the first and third iterations.
-    </p>
-    <img src="assets/table3.png" class="figure-framework" />
-    
-  </div>
-</section>
+    <section class="section" id="tables">
+      <div class="section-heading">
+        <span class="section-kicker">Appendix material</span>
+        <h2>Full experimental tables</h2>
+      </div>
+      <div class="tables-grid">
+        <figure class="embedded-table">
+          <figcaption><strong>Paper Table 2.</strong> Performance of LLMs on cross-ISA build failures in both migration directions.</figcaption>
+          <img src="assets/table2.png" alt="Performance table for LLMs on Build-bench">
+        </figure>
+        <figure class="embedded-table">
+          <figcaption><strong>Paper Table 4.</strong> Iteration-wise improvement in build success rate across three repair iterations.</figcaption>
+          <img src="assets/table3.png" alt="Iteration-wise improvement table for Build-bench">
+        </figure>
+      </div>
+    </section>
 
-<section class="content" id="workflow">
-  <h2>Tool Invocation Behavior Across LLMs</h2>
-  <p>
-    To further understand the behavioral characteristics of different models during cross-ISA repair, we analyze their tool invocation patterns. 
-    The bars indicate the total number of invocations for each tool across all 268 packages (including both migration directions), while the gray line represents the average number of tool calls per iteration, averaged over all repair attempts of each package.
-    These findings reveal that LLMs differ not only in their linguistic reasoning capabilities but also in their operational strategies during tool-assisted repair, which is an important factor contributing to their divergent success rates in cross-ISA build repair.
-  </p>
-</section>
+    <section class="section" id="citation">
+      <div class="section-heading">
+        <span class="section-kicker">Reference</span>
+        <h2>Citation</h2>
+      </div>
+      <pre class="bibtex">@misc{zhao2025languagemodelscodingassessing,
+  title={Can Language Models Go Beyond Coding? Assessing the Capability of Language Models to Build Real-World Systems},
+  author={Chenyu Zhao and Shenglin Zhang and Zeshun Huang and Weilin Jin and Yongqian Sun and Dan Pei and Chaoyun Zhang and Qingwei Lin and Chetan Bansal and Saravan Rajmohan and Minghua Ma},
+  year={2025},
+  eprint={2511.00780},
+  archivePrefix={arXiv},
+  primaryClass={cs.SE},
+  url={https://arxiv.org/abs/2511.00780}
+}</pre>
+    </section>
+  </main>
 
-<section class="content_a">
-  <div class="figure">
-    <img src="assets/tool_usage.png" class="figure-framework" />
-    <p class="caption"><strong>Fig. 3. </strong> Comparison of tool invocation behavior across LLMs. The bars represent the total number of invocations for each tool per LLM, while the gray line indicates the average number of tool calls per iteration
-    </p>
-  </div>
-</section>
-
-
-<section class="content" id="citation">
-  <h2>BibTeX citation</h2>
-
-  <pre class="bibtex">
-@misc{zhao2025languagemodelscodingassessing,
-      title={Can Language Models Go Beyond Coding? Assessing the Capability of Language Models to Build Real-World Systems}, 
-      author={Chenyu Zhao and Shenglin Zhang and Zeshun Huang and Weilin Jin and Yongqian Sun and Dan Pei and Chaoyun Zhang and Qingwei Lin and Chetan Bansal and Saravan Rajmohan and Minghua Ma},
-      year={2025},
-      eprint={2511.00780},
-      archivePrefix={arXiv},
-      primaryClass={cs.SE},
-      url={https://arxiv.org/abs/2511.00780}, 
-}
-  </pre>
-</section>
-
-
-<footer class="footer">
- © 2025 Build-bench
-</footer>
+  <footer class="footer">
+    <p>© 2025 Build-bench · Architecture-aware benchmark for LLM-based software build repair</p>
+  </footer>
 </body>
 </html>
